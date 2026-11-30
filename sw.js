@@ -2,8 +2,8 @@
  * 夢の記録は localStorage にあり、ここでは扱わない。
  * 片付けるのは「yume100-v2-」で始まる自分の箱だけ（同じサイトの前の版の箱には触らない）。 */
 const PREFIX = 'yume100-v2-';
-const CACHE = PREFIX + '57472752de';
-const FILES = ["./","./assets/index-CbUHjQUA.css","./assets/index-Cmftzv0m.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./manifest.webmanifest"];
+const CACHE = PREFIX + '6c3491ee7a';
+const FILES = ["./","./assets/index-5-YNWjnp.css","./assets/index-C5Pz1mfz.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     // 画面はネット優先（新しい版を受け取る）→ だめなら端末にしまった版
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./', copy)); } return res; })
         .catch(() => caches.match('./', { cacheName: CACHE }).then((r) => r || caches.match('./index.html'))),
     );
