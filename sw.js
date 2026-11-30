@@ -2,8 +2,8 @@
  * 夢の記録は localStorage にあり、ここでは扱わない。
  * 片付けるのは「yume100-v2-」で始まる自分の箱だけ（同じサイトの前の版の箱には触らない）。 */
 const PREFIX = 'yume100-v2-';
-const CACHE = PREFIX + '03974c701d';
-const FILES = ["./","./assets/index-BO9olYc3.css","./assets/index-D2b1uSXJ.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./manifest.webmanifest"];
+const CACHE = PREFIX + '32b2461099';
+const FILES = ["./","./assets/index-BvH6sMGC.css","./assets/index-dxivDoW7.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -11,7 +11,11 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => {
+        // 前の版の部品もしばらく残す（古い画面が開いたままでも真っ白にならない）。自分の箱は新しい3つまで
+        const mine = keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE);
+        return Promise.all(mine.slice(0, Math.max(0, mine.length - 2)).map((k) => caches.delete(k)));
+      })
       .then(() => self.clients.claim()),
   );
 });
@@ -31,7 +35,7 @@ self.addEventListener('fetch', (e) => {
   }
   // 部品は端末にしまった版を先に使う（ファイル名に中身の印が入っているので古くならない）
   e.respondWith(
-    caches.match(req, { cacheName: CACHE }).then((hit) => hit || fetch(req).then((res) => {
+    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       return res;
     })),
