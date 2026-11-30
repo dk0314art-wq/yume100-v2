@@ -2,8 +2,8 @@
  * 夢の記録は localStorage にあり、ここでは扱わない。
  * 片付けるのは「yume100-v2-」で始まる自分の箱だけ（同じサイトの前の版の箱には触らない）。 */
 const PREFIX = 'yume100-v2-';
-const CACHE = PREFIX + '99177c5ec7';
-const FILES = ["./","./assets/index-DddpcIe8.js","./assets/index-wa8ECPBA.css","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./manifest.webmanifest"];
+const CACHE = PREFIX + '03974c701d';
+const FILES = ["./","./assets/index-BO9olYc3.css","./assets/index-D2b1uSXJ.js","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
